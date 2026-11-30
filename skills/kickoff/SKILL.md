@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Turn a Linear ticket into a self-contained implementation plan via the plan skill. Use when the user asks to kick off planning for a ticket or turn it into an executor-ready plan, not merely when they share a Linear link. Requires a ticket URL or ID and Linear MCP access. Never modifies Linear or implements the work.
+description: Turn a Linear ticket into a self-contained implementation plan via the plan skill. Use when the user asks to kick off planning for a ticket or turn it into an executor-ready plan, not merely when they share a Linear link. Use the supplied ticket or identify it by an exact match with Linear’s generated branch name. Never modifies Linear or implements the work.
 ---
 
 # Kickoff
@@ -11,7 +11,7 @@ Kickoff gathers ticket-side context; the plan skill owns clarification, codebase
 
 ## 1. Identify the ticket and check access
 
-Use the Linear URL or issue ID supplied by the user. If neither is supplied, or the intended ticket is ambiguous, ask. Do not infer a ticket from the Git branch.
+Use the Linear URL or issue ID supplied by the user in preference to the branch. If none is supplied, read the current Git branch name and use Linear to look up the candidate issue. An issue ID embedded in the branch name is a lookup hint, not proof. Proceed without asking only if the full current branch name exactly matches the issue’s generated branch name in Linear, including any prefix. If there is no current branch or you cannot verify a unique exact match, ask for the ticket URL or ID.
 
 Use the available Linear MCP tools, with their exposed schemas as the source of truth. If Linear MCP is unavailable, ask the user to enable it or provide the ticket and relevant context directly. Do not silently switch to another integration or claim to have read material you could not access.
 
