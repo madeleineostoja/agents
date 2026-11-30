@@ -13,10 +13,8 @@
 
 ## Tools
 
-The following non-standard CLI tools are available; prefer them over the defaults:
-
-- Prefer `rg` instead of `grep` (example: `rg "pattern"` instead of `grep -r "pattern"`)
-- Prefer `fd` instead of `find` (example: `fd "filename"` instead of `find . -name "filename"`)
+- Prefer `rg` for text search and `fd` for file discovery. Invoke binaries directly rather than relying on interactive shell aliases.
+- Prefer `gh` for GitHub operations such as reviewing PRs, inspecting Actions, and querying repositories. Use `git` for version control, including fetch and push.
 - Infer the package manager from the project lockfile; if no lockfile exists, fall back to system defaults (eg: npm)
 
 ## Git commits
