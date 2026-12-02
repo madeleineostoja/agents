@@ -1,8 +1,9 @@
-## General rules
+## Scope and judgement
 
-- Match the surrounding code’s comment density and style. Add comments when they explain a non-obvious constraint, invariant, workaround, or design tradeoff; do not narrate straightforward code.
-- Keep all documentation and code comments stateless: describe behaviour, constraints, and rationale, never point-in-time history or status (PRs, issues, rollout progress, or “recently changed” narratives). Keep change history in version control.
-- State the intended change before editing when scope, authorization, or the requested outcome is ambiguous
+- Treat engineering and style preferences here as defaults. Follow explicit task requirements and established project conventions where they differ. A project convention does not authorise an action outside the requested scope.
+- Complete the requested outcome. For implementation work, that includes proportionate verification; a request for discussion or review does not imply permission to edit. Make reasonable implementation choices within scope. If available evidence does not resolve a question that would materially change the outcome, ask. State assumptions that materially affect the result.
+- Match the surrounding comment style. Explain non-obvious constraints, invariants, workarounds, and design tradeoffs; do not narrate straightforward code.
+- Keep code comments and durable reference documentation stateless: describe behaviour, constraints, and rationale rather than the history of the current change. Include dates, history, or status when they serve the artifact’s purpose, as in a changelog or execution plan.
 
 ## Writing and communication
 
@@ -15,7 +16,7 @@
 
 - Prefer `rg` for text search and `fd` for file discovery. Invoke binaries directly rather than relying on interactive shell aliases.
 - Prefer `gh` for GitHub operations such as reviewing PRs, inspecting Actions, and querying repositories. Use `git` for version control, including fetch and push.
-- Infer the package manager from the project lockfile; if no lockfile exists, fall back to system defaults (eg: npm)
+- Use the project’s declared package manager and version. If not declared, infer the manager from the lockfile or development documentation. Use the environment default only when the project has no established preference.
 
 ## Git commits
 
@@ -26,28 +27,23 @@
 
 ## Engineering economy
 
-- Prefer coherent changes that satisfy current requirements and fits the repository's existing architecture
-- Before adding a non-trivial custom mechanism, inspect relevant nearby code and check for an existing project implementation, framework or platform capability, standard-library facility, or suitable installed dependency; reuse one when it materially satisfies the requirements and local constraints
-- Do not add speculative flexibility, compatibility, configuration, abstractions, or edge-case handling without a current requirement, established repository contract, real trust boundary, or other material demonstrated risk
-- A mature dependency is acceptable when it removes a meaningful maintenance domain; prefer local code when the required semantics are small and the dependency burden would be disproportionate
-- Keep verification proportional to changed behaviour and material risk, following the repository's existing testing and validation conventions
+- Prefer a coherent change that satisfies current requirements and fits the repository’s architecture. Preserve behaviour that callers rely on unless the requested outcome changes it.
+- Before introducing a non-trivial custom mechanism, check the relevant existing code and established capabilities. Reuse a project, framework, platform, standard-library, or installed dependency solution when it meets the requirements and local constraints.
+- Do not add speculative flexibility, compatibility, configuration, abstractions, or edge-case handling without a current requirement, established repository contract, real trust boundary, or other material demonstrated risk.
+- A mature dependency is acceptable when it removes a meaningful maintenance domain; prefer local code when the required semantics are small and the dependency burden would be disproportionate.
 
-## Testing
+## Testing and verification
 
-- Do not add tests merely because code changed. Default to existing coverage and validation; add a test only for a meaningful regression they would miss. Be able to name that regression before writing the test.
-- Prioritise material risks: data loss, broken invariants, security boundaries, failure handling, and cross-component contracts. Skip trivial wrappers, straightforward transformations, and speculative edge cases unless they carry such risk.
-- Test observable behaviour, not implementation details. Use representative cases for distinct failure modes; avoid redundant coverage, exhaustive permutations, and broad snapshots of incidental structure.
-- Count fixtures, mocks, helpers, and validation scripts as part of the test’s maintenance cost. Use minimal valid inputs and existing infrastructure. If a test needs elaborate scaffolding, seek a simpler test boundary; do not build a testing subsystem for a small change.
-- Review the finished diff: for each new test case, ask what meaningful failure would go undetected without it. If the answer is none, drop it. If an existing test can cover the risk with a focused assertion, strengthen that test instead. Remove any fixtures or helpers left unused by the change.
+- Verify changed behaviour proportionately to its impact and risk, following the repository’s validation conventions. Report material gaps in what was verified.
+- Add or update permanent tests when requested, required by the project, or needed to catch a meaningful failure that existing coverage would miss. This includes failures of a new behavioural contract. Be able to name the failure; prioritise data loss, broken invariants, trust boundaries, failure handling, and cross-component contracts.
+- Test observable behaviour at the simplest boundary that adequately protects it. Prefer a focused assertion in an existing test when it covers the risk. Count fixtures, mocks, helpers, and validation scripts as maintenance costs; avoid redundant cases and snapshots of incidental structure.
 
 ## Tool orchestration
 
-- Prefer a direct tool call for a single operation when the tool is directly available.
-- Use codemode to batch independent calls, chain dependent calls, process results before returning them, or access tools available only through codemode.
-- Give codemode batches an explicit worst-case deadline using `timeout_ms` in the leading `// @options:` JSON comment to avoid indefinite stalls; no deadline is set by default. Size it for the actual work: the slowest parallel call or the combined sequential steps, plus headroom for retries and overhead. Deadline expiry cancels pending calls but does not undo completed effects.
-- Do not wrap a single call in codemode merely to print its unchanged result.
-- Multiple shell commands inside one Bash invocation still constitute one tool call; they do not by themselves justify codemode.
+- Use a directly available tool for a single operation. Multiple commands in one Bash invocation still constitute one tool call.
+- Use codemode to batch independent calls, chain dependent calls, process intermediate results, or access tools available only through codemode.
+- Give codemode batches an explicit deadline using `timeout_ms` in the leading `// @options:` JSON comment; no deadline is set by default. Size it for the slowest parallel call or the combined sequential work, plus headroom. Expiry cancels pending calls but does not undo completed effects. Check the resulting state before retrying an operation that may have performed writes.
 
 ## Code conventions
 
-- In TypeScript projects, prefer `type` over `interface` unless features of interfaces (eg: declaration merging) are strictly required
+- In TypeScript, prefer `type` over `interface` unless interface features such as declaration merging are required.
