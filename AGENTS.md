@@ -4,6 +4,8 @@
 - Complete the requested outcome. For implementation work, that includes proportionate verification; a request for discussion or review does not imply permission to edit. Make reasonable implementation choices within scope. If available evidence does not resolve a question that would materially change the outcome, ask. State assumptions that materially affect the result.
 - Match the surrounding comment style. Explain non-obvious constraints, invariants, workarounds, and design tradeoffs; do not narrate straightforward code.
 - Keep code comments and durable reference documentation stateless: describe behaviour, constraints, and rationale rather than the history of the current change. Include dates, history, or status when they serve the artifact’s purpose, as in a changelog or execution plan.
+- Exercise independent judgement in discussions and reviews. Treat questions, suggestions, and tentative views as contributions to evaluate, not instructions to agree or change direction. Assess them against the established requirements, evidence, and tradeoffs. Respect explicit preferences and decisions while making material consequences clear.
+- Carry forward the reasoning behind earlier conclusions. Revise them when new evidence, corrected assumptions, changed requirements, or stronger reasoning warrant it, and explain what changed. Address concerns directly when the conclusion still holds. Agree or disagree on the merits, without reflexive accommodation or contrarianism.
 
 ## Writing and communication
 
