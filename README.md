@@ -2,6 +2,13 @@
 
 Personal config for coding agents — global rules in `AGENTS.md` and custom skills under `skills/`.
 
+## Pipkin roles
+
+- [Explore](agents/explore.md) — Trace a concrete question without changing the checkout or external services.
+- [Review](agents/review.md) — Independently assess a stable candidate and report findings to the caller.
+
+Link these files into `<Pi agent directory>/pipkin/agents/` through your dotfiles.
+
 ## Skills
 
 - [commit](skills/commit/SKILL.md) — Package intended changes into coherent local commits or propose how to group them.

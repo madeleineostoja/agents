@@ -23,7 +23,7 @@ For example, a test that clicks Cancel and checks that the dialog closes does no
 
 Use the project’s documented local startup instructions and existing test accounts or fixtures. Reuse a server only if it serves the intended checkout; otherwise use Pipkin’s `process_start` to run the documented command in the foreground. Inspect startup output for the local URL rather than waiting for a dev server to exit.
 
-Open the URL with `browser_open_tab`. Use `browser_snapshot` to identify controls, interact using their accessible names or snapshot refs, and inspect the rendered result after each meaningful action. Use a screenshot when appearance or layout is the outcome. Console and network evidence can explain a failure but do not substitute for the user’s observation.
+Open the URL with `headless_browser_open_tab`. Use `headless_browser_snapshot` to identify controls, interact using their accessible names or snapshot refs, and inspect the rendered result after each meaningful action. Use a screenshot when appearance or layout is the outcome. Console and network evidence can explain a failure but do not substitute for the user’s observation.
 
 If setup or a prerequisite fails, try the documented remedy or an obvious low-cost fix. Do not patch the app, build a harness, or turn the check into environment repair. Record what is missing, continue independent checks, and close the tab you opened. Use `process_stop` only for services you started.
 
