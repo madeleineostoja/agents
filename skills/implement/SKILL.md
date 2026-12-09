@@ -11,11 +11,25 @@ Start with the request and what the user has already agreed. The context may be 
 
 Read repository guidance and inspect the intended checkout, existing changes, and affected contracts. Check prerequisites that the approach depends on; don't silently take on missing work. Investigate discoverable facts rather than asking the user. If a decision remains that materially affects the outcome or design, explain the consequences and recommend a direction.
 
-## 2. Agree on the approach
+## 2. Present the implementation plan
 
-Before editing, state the implementation approach and how you will verify the outcome. Highlight any meaningful tradeoffs or exclusions. If the context already specifies the approach, a sentence is enough.
+Before editing, present the proposed implementation for review. Lead with a short title that names the change. Use **Approach** and **Verification** headings. Even when the design is already agreed, state how you intend to implement and check it so the user can catch a mismatch.
 
-Ask for approval to start and wait for the user's reply. Once the user approves, start work without asking again.
+### Approach
+
+Explain how you will deliver the outcome rather than restating the request. Give each independently reviewable decision its own bullet. Lead with the concrete choice (“Make the placed order the source of truth for eligibility”), not a category (“Business logic”). Keep the choice and its rationale together; split choices the user could reasonably accept or reject separately.
+
+Anchor the design in the existing system. Identify what you will extend, reuse, replace, or keep separate, and show how the affected parts will work together. Surface details that could change the reviewer’s judgment: a public contract callers will rely on, a new business rule and where it is enforced, or the point at which data becomes authoritative or a side effect occurs. These are prompts for judgment, not fields to fill in.
+
+Make clear which constraints are already agreed and which choices you recommend. If another viable approach has materially different consequences, explain the tradeoff alongside the recommendation. If the choice depends on an unresolved assumption, state what would change if it were wrong. Omit routine coding details, file inventories, and alternatives already ruled out by the requirements.
+
+### Verification
+
+Use bullets that pair a concrete check with its expected result. For the important claims in the approach, say which automated coverage you will add, extend, or rely on. Choose a test boundary that can catch the failure: for example, use a placement request spec to show that the server rejects a changed selection and creates no order, rather than relying on a disabled button as evidence of server enforcement.
+
+Identify manual checks when they provide different evidence, such as whether a user can see exactly what they are confirming. Don’t substitute a list of routine commands for a test plan. Verification should show how you will establish a rule, not introduce the rule for the first time.
+
+End the turn after presenting the plan and wait for the user’s reply before editing. Do not append a generic permission question. If a substantive decision needs the user’s judgment, ask that specific question instead. Once the user approves the approach, start work without asking again.
 
 ## 3. Implement and verify
 
