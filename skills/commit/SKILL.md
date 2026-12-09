@@ -1,0 +1,28 @@
+---
+name: commit
+description: Create coherent local Git commits, propose commit groups or messages, or save an explicit checkpoint. Use when the user wants to package changes, not to push them.
+---
+
+# Commit
+
+Inspect the branch, index, and working tree, including untracked files. Infer scope from the request and the work at hand: “commit the staged changes” and “commit this fix” need not select the same changes. If the evidence leaves a material choice, name the competing changes and ask which to include. Otherwise proceed without seeking approval for routine grouping. For a proposal only, leave repository state unchanged.
+
+## Choose the boundary
+
+Group changes by intent. Keep a behavioral change with its regression coverage and any documentation or generated updates needed to use it. Split when each step makes sense on its own, not to separate files or meet a target commit count.
+
+For example, an independently useful extraction of retry policy can precede a retry fix. If the extraction only makes that small fix easier to express, keep them together. In either case, the regression test belongs with the fix.
+
+Order prerequisites before their consumers. Don't rewrite existing history without authorisation. If the user asks for a checkpoint, an unfinished snapshot is fine; describe it as such.
+
+## Check the snapshot
+
+Inspect what each commit will actually contain. Preserve unrelated edits **and their staging state**, including when intended and unrelated hunks share a file. Exclude credentials and unintended artifacts. If there is nothing in scope, say so rather than making an empty commit.
+
+Passing tests in a working tree with additional changes doesn't prove a partial commit works alone. Reuse applicable results; when a split might leave a prerequisite out, check the intermediate snapshot in isolation without disturbing the user's work. Run required hooks and checks. If a hook modifies files, inspect the changes before including them; don't bypass a failure to produce a commit.
+
+## Write the message and confirm the result
+
+Follow applicable message, signing, and attribution conventions; consult recent commits if the guidance leaves the style open. Name the change or outcome in the subject. Add a body when a future maintainer would otherwise have to guess at a reason, constraint, or tradeoff.
+
+Inspect the resulting commits and remaining state. Report hashes and subjects, any intended work left out, and material verification gaps or blockers.
