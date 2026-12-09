@@ -35,11 +35,11 @@ For discussion, give each slice a working title, its outcome, and any real prere
 
 ## 4. Conclude at the requested outcome
 
-For discussion or an in-session proposal, keep the result in the conversation. Make clear which decisions are settled, which remain open, and what they affect. Before calling work buildable, check whether someone could recognize completion without having to settle an unstated product or architectural choice.
+Present the planning result as a whole so the user can review it without reconstructing it from the conversation. Match the result to the task: a small change may need only a paragraph; for slicing, show the proposed slices together with their outcomes and any dependencies. Distinguish settled decisions from recommendations and open choices. Make clear what, if anything, needs the user's approval. Before calling work buildable, check whether someone could recognize completion without having to settle an unstated product or architectural choice.
 
-Use the destination the user requested. If a durable artifact would help other readers, suggest it rather than creating one by default.
+For discussion or an in-session proposal, keep the result in the conversation. Otherwise, use the destination the user requested. If a durable artifact would help other readers, suggest it rather than creating one by default.
 
 - [RFC writing](references/rfc.md) — when asked to draft or revise a design for review.
 - [Linear tickets](references/linear.md) — when asked to prepare tickets or publish slices, milestones, and dependencies in Linear.
 
-Agreement on a design is not authorization to publish it. Respect draft-only requests; carry forward authorization already given for an agreed result and destination.
+Interpret a confirmation in light of the question it answers. Agreement on a design, rollout, or slice settles that choice; it does not by itself authorize implementation or publication. Respect draft-only requests. Honor an explicit request to implement or publish, including one already given, without asking for the same authorization again. If the intended next action is genuinely unclear, ask.
