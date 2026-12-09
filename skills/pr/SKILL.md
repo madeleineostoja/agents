@@ -27,7 +27,7 @@ Ground claims in the candidate, not just the intended design. Reuse verification
 
 ## Before a remote write
 
-Show the proposed base and head, title, and body before pushing or writing to the PR. Wait for approval unless the user explicitly asks to skip the preview or has already approved this text for this candidate. For publication, one approval covers both the push and the PR write.
+Show the proposed base and head, title, and body before pushing or writing to the PR. Ask for approval of the proposed write and wait before changing remote state. If the text is unchanged from a draft the user has seen, refer to that draft rather than repeating it. For publication, one approval covers both the push and the PR write.
 
 For publication, push the approved head if needed and create or update the intended PR. Create a ready PR unless a remote draft was requested; preserve an existing PR's base and draft/ready state unless asked to change them. For metadata alone, apply only the approved edit.
 

@@ -13,13 +13,13 @@ Read repository guidance and inspect the intended checkout, existing changes, an
 
 ## 2. Agree on the approach
 
-Before substantive edits, explain how you propose to achieve the outcome and how you will establish that it works. Highlight affected boundaries, meaningful tradeoffs, and exclusions the user might otherwise miss. Give the user enough to judge the solution, not a list of planned edits.
+Before editing, state the implementation approach and how you will verify the outcome. Highlight any meaningful tradeoffs or exclusions. If the context already specifies the approach, a sentence is enough.
 
-Wait for approval unless the user has already approved this approach or waived the checkpoint. Clear requirements alone do not settle the approach. If the design and approach were agreed in conversation, carry that agreement forward rather than presenting it for approval again.
+Ask for approval to start and wait for the user's reply. Once the user approves, start work without asking again.
 
 ## 3. Implement and verify
 
-Own the implementation within the agreed scope. Fit the existing architecture and preserve unrelated work. Choose ordinary implementation details without another checkpoint. If new evidence calls for a consequential departure from the approved approach or outcome, bring the user the decision and your recommendation before making that change.
+Own the implementation within the agreed scope. Fit the existing architecture and preserve unrelated work. Choose ordinary implementation details without another checkpoint. If new evidence calls for a consequential departure from the approved approach or outcome, explain the departure, recommend a direction, and wait for approval before making that change.
 
 Use the [verification guidance](references/verification.md) to match evidence to the claims the change makes. Run required repository gates and check the changed behavior on the actual candidate. Fix in-scope defects and rerun checks whose conclusions the edits could invalidate. Distinguish a missing check from a demonstrated defect; report either when it affects confidence.
 
@@ -37,4 +37,4 @@ Write a review guide. Lead with what changed for the user or system and why. For
 
 Explain the choices that deserve attention, what verification and independent review established, and what remains uncertain. For a user-visible change, identify the state or interaction worth inspecting and provide a usable preview or screenshot when practical. Keep the guide proportional: a small fix may need only a paragraph.
 
-Invite local review. Address feedback in the same context and reverify affected behavior; ordinary revisions do not need a new approach approval. A result ready for review is not yet accepted. Local acceptance by the user completes this workflow. If the user also requested publication or another delivery action, carry that request and its authorisation forward after acceptance. Acceptance alone authorises neither publication nor merge.
+Invite local review. Address feedback in the same context and reverify affected behavior; ordinary revisions do not need a new approach approval. A result ready for review is not yet accepted. Local acceptance by the user completes this workflow. Local acceptance does not authorise publication or merge.

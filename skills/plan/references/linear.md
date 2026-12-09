@@ -17,7 +17,7 @@ Use only the detail the slice needs. A ticket should neither duplicate the whole
 
 Use milestones for agreed delivery outcomes that group slices. Use direct blocking relationships for genuine prerequisites, not list order or milestone membership.
 
-For a draft-only request, return the prepared tickets and relationships without writing to Linear. For publication, resolve any missing approval of the destination, material design, or breakdown. Present the missing decision, not every ticket body unless needed. “Put those in Linear” authorizes publication of an already agreed breakdown; it does not authorize unrelated rewrites, reassignment, or status changes.
+For a draft-only request, return the prepared tickets and relationships without writing to Linear. For publication, name the Linear destination and the tickets, milestones, and relationships you will create or update. Refer to the agreed breakdown rather than repeating every ticket body. Ask for approval of that write and wait before changing Linear. Leave unrelated content, assignments, and statuses alone.
 
 Create or update the intended items, then use their actual IDs to apply milestone membership and blockers. Verify the ticket content, membership, and dependency direction against the agreed breakdown; check for duplicates or cycles. Return links to what was published.
 
