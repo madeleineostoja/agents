@@ -2,12 +2,12 @@
 
 Personal config for coding agents — global rules in `AGENTS.md` and custom skills under `skills/`.
 
-## Pipkin roles
+## Subagent roles
 
 - [Explore](agents/explore.md) — Trace a concrete question without changing the checkout or external services.
 - [Review](agents/review.md) — Independently assess a stable candidate and report findings to the caller.
 
-Link these files into `<Pi agent directory>/pipkin/agents/` through your dotfiles.
+The `pi-subagents` extension discovers these files in `<Pi agent directory>/agents/`. The roles use the tools in a Pi setup with Pipkin installed. Set their model preferences in your Pi settings.
 
 ## Skills
 
