@@ -11,6 +11,8 @@ Start with the request and what the user has already agreed. The context may be 
 
 Read repository guidance and inspect the intended checkout, existing changes, and affected contracts. Check prerequisites that the approach depends on; don't silently take on missing work. Investigate discoverable facts rather than asking the user. If a decision remains that materially affects the outcome or design, explain the consequences and recommend a direction.
 
+Determine whether the change affects what users see or can do, even if the request does not mention UI work. Inspect applicable design references and existing UI patterns. Identify which consequential design decisions they settle and which remain open.
+
 ## 2. Present the implementation plan
 
 Before editing, present the proposed implementation for review. Lead with a short title that names the change. Use **Approach** and **Verification** headings. Even when the design is already agreed, state how you intend to implement and check it so the user can catch a mismatch.
@@ -20,6 +22,8 @@ Before editing, present the proposed implementation for review. Lead with a shor
 Explain how you will deliver the outcome rather than restating the request. Give each independently reviewable decision its own bullet. Lead with the concrete choice (“Make the placed order the source of truth for eligibility”), not a category (“Business logic”). Keep the choice and its rationale together; split choices the user could reasonably accept or reject separately.
 
 Anchor the design in the existing system. Identify what you will extend, reuse, replace, or keep separate, and show how the affected parts will work together. Surface details that could change the reviewer’s judgment: a public contract callers will rely on, a new business rule and where it is enforced, or the point at which data becomes authoritative or a side effect occurs. These are prompts for judgment, not fields to fill in.
+
+Make user-visible changes explicit: say what will be new or different for the user. Briefly explain the basis for the design. If no applicable design reference was found, say so; if a known reference could not be inspected, say that instead. Distinguish behavior that follows an agreed design or existing pattern from behavior you propose. Describe consequential unresolved choices concretely enough for the user to correct them before editing, without recapping the settled flow.
 
 Make clear which constraints are already agreed and which choices you recommend. If another viable approach has materially different consequences, explain the tradeoff alongside the recommendation. If the choice depends on an unresolved assumption, state what would change if it were wrong. Omit routine coding details, file inventories, and alternatives already ruled out by the requirements.
 
