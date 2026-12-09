@@ -17,15 +17,8 @@
 ## Tools
 
 - Prefer `rg` for text search and `fd` for file discovery. Invoke binaries directly rather than relying on interactive shell aliases.
-- Prefer `gh` for GitHub operations such as reviewing PRs, inspecting Actions, and querying repositories. Use `git` for version control, including fetch and push.
+- Prefer `gh` for GitHub operations performed through the shell. Use an available host integration when it directly supports the operation. Use `git` for repository version-control operations.
 - Use the project’s declared package manager and version. If not declared, infer the manager from the lockfile or development documentation. Use the environment default only when the project has no established preference.
-
-## Git commits
-
-- NEVER force-add or commit a file ignored by Git, including files in ignored parent folders
-- Follow a lightweight Conventional Commit pattern for commit messages: `<type>: <brief description>`
-- Add a scope (ie: `<type>(scope):`) ONLY if it adds meaningful clarity, eg: when the commit targets one package in a monorepo of many packages
-- Add a body (ie: after a blank line) only if there is non-obvious context not inferable from the main message
 
 ## Engineering economy
 
@@ -39,12 +32,6 @@
 - Verify changed behaviour proportionately to its impact and risk, following the repository’s validation conventions. Report material gaps in what was verified.
 - Add or update permanent tests when requested, required by the project, or needed to catch a meaningful failure that existing coverage would miss. This includes failures of a new behavioural contract. Be able to name the failure; prioritise data loss, broken invariants, trust boundaries, failure handling, and cross-component contracts.
 - Test observable behaviour at the simplest boundary that adequately protects it. Prefer a focused assertion in an existing test when it covers the risk. Count fixtures, mocks, helpers, and validation scripts as maintenance costs; avoid redundant cases and snapshots of incidental structure.
-
-## Tool orchestration
-
-- Use a directly available tool for a single operation. Multiple commands in one Bash invocation still constitute one tool call.
-- Use codemode to batch independent calls, chain dependent calls, process intermediate results, or access tools available only through codemode.
-- Give codemode batches an explicit deadline using `timeout_ms` in the leading `// @options:` JSON comment; no deadline is set by default. Size it for the slowest parallel call or the combined sequential work, plus headroom. Expiry cancels pending calls but does not undo completed effects. Check the resulting state before retrying an operation that may have performed writes.
 
 ## Code conventions
 
