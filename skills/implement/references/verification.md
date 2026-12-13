@@ -48,11 +48,9 @@ Try documented remedies and obvious low-cost setup fixes within scope. If a chec
 
 Distinguish a candidate defect from a pre-existing failure or an unavailable environment. Use comparison evidence where reasonably available; label uncertain attribution honestly. Missing evidence for a material requirement can still prevent readiness even when no defect has been demonstrated.
 
-If the user would benefit from inspecting the result, keep a useful preview available where practical. Give the URL, the relevant state, and any limits on its lifetime; use an inspected screenshot when a live preview cannot be shared. Stop redundant services you started, not unrelated ones.
-
 ## Report evidence accurately
 
-Distinguish these outcomes in the review guide where they matter:
+Distinguish these outcomes in the handover where they matter:
 
 - **Verified:** the check performed and observed result, on the relevant candidate.
 - **Covered but not run:** the applicable test and assertion, without implying a passing result.

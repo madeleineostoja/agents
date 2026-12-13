@@ -49,10 +49,26 @@ Ask the Review subagent to inspect the candidate. Supply the intended outcome, a
 
 Assess findings against the requirements and evidence. Fix justified in-scope problems and verify the revisions. Request a targeted recheck if a consequential repair or unresolved concern warrants it; don't repeat review merely to obtain a clean verdict.
 
-## 5. Guide human review and address feedback
+## 5. Hand over for human review
 
-Write a review guide. Lead with what changed for the user or system and why. For a substantial change, suggest a reading order: start with the behavior or contract that explains the design, then trace the important interactions. Point to a file or symbol when it helps the reader follow that path. Don't reproduce the diff or inventory every changed file.
+Lead with what changed for the user or system and why. Put the most useful way to assess the change first. For a user-facing feature, start with how to try it. For an internal change, start with the contract or design decision that explains it. A small fix may need only a paragraph.
 
-Explain the choices that deserve attention, what verification and independent review established, and what remains uncertain. For a user-visible change, identify the state or interaction worth inspecting and provide a usable preview or screenshot when practical. Keep the guide proportional: a small fix may need only a paragraph.
+### Make the result easy to try
 
-Invite local review. Address feedback in the same context and reverify affected behavior; ordinary revisions do not need a new approach approval. A result ready for review is not yet accepted. Local acceptance by the user completes this workflow. Local acceptance does not authorise publication or merge.
+Consider what the user would benefit from seeing or doing, even if no UI code changed. Automated coverage can establish that a flow works without giving the user a chance to judge the experience. Prepare that opportunity without asking the user to perform verification you could do yourself.
+
+- For a web UI, provide a live preview when practical. Reuse a suitable server or start one using the project's documented setup. Confirm it serves the intended checkout and open the relevant screen before sharing its direct URL. Keep the preview available during review and state any limits on its lifetime.
+- Prepare a useful starting state with existing fixtures, test accounts, or safe local data where practical. Give the shortest path from that state to the changed behavior: what to do, what to expect, and what deserves the user's judgment. Include any setup the user still needs, such as signing in.
+- Match the instructions to the change. A CLI change may need only an example invocation and expected output. If a live preview is impractical, explain how to run the change locally or share an inspected screenshot when appearance is what matters.
+
+### Guide implementation review
+
+Explain the choices that deserve attention. For a substantial change, suggest a reading order: start with the behavior or contract that explains the design, then trace the important interactions. Point to a file or symbol when it helps the reader follow that path. Don't reproduce the diff or inventory every changed file.
+
+Summarize what you verified, what independent review examined and established, and what remains uncertain. If consequential revisions were not independently reviewed, say how that limits the assessment.
+
+## 6. Address feedback and reach local acceptance
+
+Invite local review. Address feedback in the same context and reverify affected behavior; ordinary revisions do not need a new approach approval. Refresh the preview and review instructions as needed so the user can assess the revised result.
+
+A result ready for review is not yet accepted. Local acceptance by the user completes this workflow. Stop services you started when they are no longer needed, leaving existing services alone. Local acceptance does not authorise publication or merge.
