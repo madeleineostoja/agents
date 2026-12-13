@@ -22,6 +22,10 @@ Inspect existing assertions before assuming coverage. A test's name is not evide
 
 Add or update permanent tests when required by the repository or when they protect a meaningful changed contract that current coverage misses. Name the failure they would catch. Avoid tests that mirror implementation structure, duplicate equivalent coverage, or freeze incidental UI details.
 
+For transformations or state transitions across a broad input domain, consider whether an invariant, inverse, or independent oracle would expose failures that a few examples would miss. Derive the property from the contract, not the implementation. Prefer existing testing tools and retain important boundary examples.
+
+For a bug fix, establish where feasible that the regression check fails for the expected reason on the affected baseline and passes with the fix. Report any material limit on that evidence.
+
 ## Exercise UI and design criteria
 
 Read or view the supplied mockups, screenshots, design files, and applicable design-system guidance. Identify the actual state and viewport each reference describes. If a reference cannot be accessed, say what remains unverified; do not substitute memory or assume its contents.
