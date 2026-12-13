@@ -9,7 +9,7 @@ Inspect the branch, index, and working tree, including untracked files. Infer sc
 
 ## Choose the boundary
 
-Group changes by intent. Keep a behavioral change with its regression coverage and any documentation or generated updates needed to use it. Split when each step makes sense on its own, not to separate files or meet a target commit count.
+Group changes by intent. Look for the smallest independently meaningful changes, using agreed delivery slices as a starting point when available. Keep a behavioral change with its regression coverage and any documentation or generated updates needed to use it. Don't split merely to separate files or meet a target commit count.
 
 For example, an independently useful extraction of retry policy can precede a retry fix. If the extraction only makes that small fix easier to express, keep them together. In either case, the regression test belongs with the fix.
 
