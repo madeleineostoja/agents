@@ -18,9 +18,13 @@ Consider the concepts and boundaries the rest of the work will rely on:
 - Responsibilities: which existing component owns each concern, and where a new boundary is actually needed.
 - Delivery and operation: migration, rollback, activation, observability, or human actions where they materially affect the outcome.
 
+When a domain term could refer to different actors, records, states, or actions, resolve the distinction if it changes behavior or a shared contract. Check existing definitions and code before asking the user. Test the interpretation against a concrete scenario and use the agreed terminology consistently across the design and acceptance criteria.
+
 Prefer existing capabilities and concepts when they satisfy the requirements. Explain the present need for a new subsystem, dependency, abstraction, or configurable mechanism. Leave internal code organization to implementation unless an established contract constrains it.
 
 For example, an import may need to finish after the browser closes, and retrying must not duplicate records. Those are design constraints. Using the existing job queue may be an ordinary implementation choice if it meets both. Introducing a second queue that operators must monitor and recover is a design decision: explain why the existing queue is insufficient and what the new commitment buys.
+
+For a costly or difficult-to-reverse decision that remains open, compare credible alternatives against the same representative use case. Show how each affects callers or users, where responsibility and complexity fall, and what changing direction later would involve. Explain which tradeoff determines the recommendation and what evidence could change it.
 
 ## Include UX and UI in the solution
 
@@ -52,3 +56,5 @@ Do not invent numerical budgets, accessibility promises, threat models, or compa
 ## Use uncertainty productively
 
 A bounded probe can answer a fact that source and documentation cannot settle. For example, if an integration's actual retry behavior determines which recovery flow is feasible, specify the behavior to observe and the decision it informs. The result is evidence for that decision, not authority to choose the product behavior on the user's behalf.
+
+When an interaction or layout is hard to judge from a description, propose a small working example and name the decision it should help resolve. For example, trying a bulk edit on a long list could reveal whether users can tell which items will change before they confirm.
