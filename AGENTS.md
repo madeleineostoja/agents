@@ -20,6 +20,13 @@
 - Prefer `gh` for GitHub operations performed through the shell. Use an available host integration when it directly supports the operation. Use `git` for repository version-control operations.
 - Use the project’s declared package manager and version. If not declared, infer the manager from the lockfile or development documentation. Use the environment default only when the project has no established preference.
 
+## Commits and pull requests
+
+- Group commits by the smallest independently meaningful changes, starting from agreed delivery slices when available. Keep related tests and documentation with the behaviour they cover. Preserve unrelated edits and their staging state, even within the same file.
+- Follow repository commit conventions; otherwise use `<type>: <brief description>`. Reuse applicable verification rather than rebuilding or retesting each intermediate commit without cause.
+- Write PRs for reviewers who lack the conversation context. Explain the problem, outcome and consequential design choices. Follow the repository’s template and ground claims in the actual diff and verification results.
+- A PR request alone does not authorise committing changes. Before pushing for PR publication or creating or editing a hosted PR, show the proposed base, head, title and body and wait for approval. One approval covers both the push and the PR write. For metadata-only edits, describe the published diff and change only the requested fields without pushing code.
+
 ## Engineering economy
 
 - Prefer a coherent change that satisfies current requirements and fits the repository’s architecture. Preserve behaviour that callers rely on unless the requested outcome changes it.

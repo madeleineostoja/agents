@@ -15,7 +15,7 @@ Treat the text after `/skill:eval` as a natural request. Use the conversation to
 - `/skill:eval plan` — inspect the planning skill and relevant examples of its use. Look for consequential strengths and weaknesses before proposing experiments.
 - `/skill:eval this session` — reconstruct what helped or hindered this task, up to the evaluation request.
 - `/skill:eval are agents asking me too many questions?` — distinguish avoidable interruptions from decisions that needed the user.
-- `/skill:eval my changes to the commit skill` — inspect the change, identify what it should improve and what it could break, then design a comparison.
+- `/skill:eval my changes to the commit guidance in AGENTS.md` — inspect the change, identify what it should improve and what it could break, then design a comparison.
 
 If the subject is clear, start investigating. If it isn't, ask one focused question, offering likely subjects from context. Don't ask the user to supply fixtures, design a rubric or choose a sample size. Ask when a choice of scope, interpretation or tradeoff would materially change the conclusion.
 

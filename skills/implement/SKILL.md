@@ -41,7 +41,7 @@ Own the implementation within the agreed scope. Fit the existing architecture an
 
 Use the [verification guidance](references/verification.md) to match evidence to the claims the change makes. Run required repository gates and check the changed behavior on the actual candidate. Fix in-scope defects and rerun checks whose conclusions the edits could invalidate. Distinguish a missing check from a demonstrated defect; report either when it affects confidence.
 
-When the user or repository workflow calls for commits, use the `commit` skill at coherent milestones rather than deferring all grouping until the end.
+When the user or repository workflow calls for commits, commit at coherent milestones rather than waiting until the end.
 
 ## 4. Obtain independent review
 
