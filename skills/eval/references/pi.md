@@ -10,7 +10,7 @@ Distinguish the installed copy from the source being edited. Check resolved path
 
 ## Inspect sessions without running them
 
-Use the current conversation for an in-session retrospective. For earlier work, use scoped session tools when they cover the question. For example, Pipkin History can find project exchanges, but search hits are not a census or a record of everything the agent saw.
+Use the current conversation for an in-session retrospective. For earlier work, prefer session tools such as Pipkin History. Check which projects the tool covers and select the scope that matches the question. If the tool only covers one project and the question spans projects, inspect relevant local sessions directly or report the coverage gap. Search hits are not a census or a record of everything the agent saw.
 
 When local session inspection is in scope:
 
